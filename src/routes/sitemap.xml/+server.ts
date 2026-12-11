@@ -49,6 +49,7 @@ export const GET: RequestHandler = async ({ fetch, url }) => {
 		...(carte ? [] : [urlEntry(`${origin}/associations`, "0.9", "weekly")]),
 		urlEntry(`${origin}/lists`, "0.8", "weekly"),
 		urlEntry(`${origin}/liens`, "0.5", "monthly"),
+		urlEntry(`${origin}/alumni`, "0.5", "monthly"),
 		urlEntry(`${origin}/confidentialite`, "0.2", "yearly"),
 		urlEntry(`${origin}/mentions-legales`, "0.2", "yearly"),
 		...associations
