@@ -9,7 +9,7 @@ describe("alumni services", () => {
 		expect(access).toEqual({
 			canari: "all",
 			migallery: "members",
-			sky: "all",
+			sky: "icm",
 			cercle: "members",
 			portail: "all",
 		});

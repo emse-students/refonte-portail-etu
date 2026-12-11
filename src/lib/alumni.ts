@@ -11,8 +11,8 @@ export interface AlumniService {
 	icon: string;
 	/** Card accent colour. */
 	accent: string;
-	/** "all": open to every alumnus. "members": Mines Saint-Etienne Alumni members of the current year. */
-	access: "all" | "members";
+	/** "all": open to every alumnus. "members": Mines Saint-Etienne Alumni members of the current year. "icm": ICM alumni only. */
+	access: "all" | "members" | "icm";
 	/** True when the link leaves this site (opened in a new tab). */
 	external: boolean;
 }
@@ -45,7 +45,7 @@ export const alumniServices: AlumniService[] = [
 		url: "https://sky.emse.fr",
 		icon: "/links/sky.png",
 		accent: "#778da9",
-		access: "all",
+		access: "icm",
 		external: true,
 	},
 	{

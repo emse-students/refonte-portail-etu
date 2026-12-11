@@ -14,6 +14,11 @@
 		cercle: { desc: m.alumni_cercle_desc, cta: m.alumni_cta_cercle },
 		portail: { desc: m.alumni_portail_desc, cta: m.alumni_cta_portail },
 	};
+	const badges = {
+		all: m.alumni_open_to_all,
+		members: m.alumni_members_only,
+		icm: m.alumni_icm_only,
+	};
 	const steps = [m.alumni_step_1, m.alumni_step_2, m.alumni_step_3];
 </script>
 
@@ -70,11 +75,11 @@
 					</p>
 					<span
 						class="self-start text-xs font-semibold uppercase tracking-wide px-2 py-1 rounded-md {service.access ===
-						'all'
-							? 'bg-mines-gold/20 text-mines-navy dark:text-mines-platinum'
-							: 'bg-mines-navy/10 text-mines-navy dark:bg-white/10 dark:text-mines-platinum'}"
+						'members'
+							? 'bg-mines-navy/10 text-mines-navy dark:bg-white/10 dark:text-mines-platinum'
+							: 'bg-mines-gold/20 text-mines-navy dark:text-mines-platinum'}"
 					>
-						{service.access === "all" ? m.alumni_open_to_all() : m.alumni_members_only()}
+						{badges[service.access]()}
 					</span>
 					<a
 						class="btn-primary w-full"
