@@ -4,7 +4,14 @@
 	import Seo from "#lib/components/Seo.svelte";
 	import { breadcrumbNode } from "#lib/seo";
 	import { SITE_NAME } from "#lib/site";
-	import { ALUMNI_CONTACT_EMAIL, alumniServices } from "#lib/alumni";
+	import {
+		ALUMNI_CONTACT_EMAIL,
+		ALUMNI_PHOTOS_EMAIL,
+		ALUMNI_WIKI_URL,
+		LINK_TOKEN,
+		alumniServices,
+		splitAround,
+	} from "#lib/alumni";
 
 	// Stable service id -> localized description and button label (Paraglide, no inline literals).
 	const copy = {
@@ -19,6 +26,9 @@
 		members: m.alumni_members_only,
 		icm: m.alumni_icm_only,
 	};
+	const photosParts = splitAround(m.alumni_migallery_desc({ email: LINK_TOKEN }), LINK_TOKEN);
+	const wikiParts = splitAround(m.alumni_access_members({ wiki: LINK_TOKEN }), LINK_TOKEN);
+	const contactParts = splitAround(m.alumni_contact({ email: LINK_TOKEN }), LINK_TOKEN);
 	const steps = [m.alumni_step_1, m.alumni_step_2, m.alumni_step_3];
 </script>
 
@@ -71,10 +81,16 @@
 						</h3>
 					</div>
 					<p class="m-0 text-sm text-mines-navy/70 dark:text-mines-platinum/70 leading-snug flex-1">
-						{text.desc()}
+						{#if service.id === "migallery"}
+							{photosParts[0]}<a href="mailto:{ALUMNI_PHOTOS_EMAIL}" class="underline"
+								>{ALUMNI_PHOTOS_EMAIL}</a
+							>{photosParts[1]}
+						{:else}
+							{text.desc()}
+						{/if}
 					</p>
 					<span
-						class="self-start text-xs font-semibold uppercase tracking-wide px-2 py-1 rounded-md {service.access ===
+						class="self-start text-xs font-semibold px-2 py-1 rounded-md {service.access ===
 						'members'
 							? 'bg-mines-navy/10 text-mines-navy dark:bg-white/10 dark:text-mines-platinum'
 							: 'bg-mines-gold/20 text-mines-navy dark:text-mines-platinum'}"
@@ -85,7 +101,10 @@
 						class="btn-primary w-full"
 						href={service.url}
 						target={service.external ? "_blank" : undefined}
-						rel={service.external ? "noopener noreferrer" : undefined}>{text.cta()}</a
+						rel={service.external ? "noopener noreferrer" : undefined}
+						>{text.cta()}{#if service.external}<span class="sr-only">
+								{m.alumni_new_tab()}</span
+							>{/if}</a
 					>
 				</article>
 			{/each}
@@ -104,7 +123,15 @@
 				class="m-0 pl-5 list-disc flex flex-col gap-2 text-mines-navy/80 dark:text-mines-platinum/80"
 			>
 				<li>{m.alumni_access_open()}</li>
-				<li>{m.alumni_access_members()}</li>
+				<li>
+					{wikiParts[0]}<a
+						href={ALUMNI_WIKI_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="underline"
+						>{m.alumni_wiki_label()}<span class="sr-only"> {m.alumni_new_tab()}</span></a
+					>{wikiParts[1]}
+				</li>
 			</ul>
 		</section>
 
@@ -123,7 +150,9 @@
 				{/each}
 			</ol>
 			<p class="mt-4 mb-0 text-sm text-mines-navy/70 dark:text-mines-platinum/70">
-				{m.alumni_contact({ email: ALUMNI_CONTACT_EMAIL })}
+				{contactParts[0]}<a href="mailto:{ALUMNI_CONTACT_EMAIL}" class="underline"
+					>{ALUMNI_CONTACT_EMAIL}</a
+				>{contactParts[1]}
 			</p>
 		</section>
 	</div>

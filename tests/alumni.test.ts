@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ALUMNI_CONTACT_EMAIL, alumniServices } from "#lib/alumni";
+import {
+	ALUMNI_CONTACT_EMAIL,
+	ALUMNI_WIKI_URL,
+	LINK_TOKEN,
+	alumniServices,
+	splitAround,
+} from "#lib/alumni";
 import fr from "../messages/fr.json";
 import en from "../messages/en.json";
 
@@ -41,5 +47,27 @@ describe("alumni services", () => {
 				.filter((k) => k.startsWith("alumni_"))
 				.sort();
 		expect(keys(en)).toEqual(keys(fr));
+	});
+
+	it("splits a sentence around the link token, whatever the language puts around it", () => {
+		expect(splitAround(`a ${LINK_TOKEN} b`, LINK_TOKEN)).toEqual(["a ", " b"]);
+		expect(splitAround("no token", LINK_TOKEN)).toEqual(["no token", ""]);
+	});
+
+	it("keeps the link placeholders in the messages that embed a link", () => {
+		for (const dict of [fr, en] as Record<string, string>[]) {
+			expect(dict.alumni_contact).toContain("{email}");
+			expect(dict.alumni_migallery_desc).toContain("{email}");
+			expect(dict.alumni_access_members).toContain("{wiki}");
+		}
+	});
+
+	it("points the wiki link at MinoWiki over https", () => {
+		expect(ALUMNI_WIKI_URL).toBe("https://mino.emse.fr");
+	});
+
+	it("flags the French button labels as such in English", () => {
+		expect(en.alumni_step_2).toContain("(button in French)");
+		expect(en.alumni_step_3).toContain("(button in French)");
 	});
 });
