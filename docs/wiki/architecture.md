@@ -417,5 +417,6 @@ not the requirement.)
 | `/lists`                 | Campaign lists, grouped by promotion year |
 | `/lists/[handle]`        | One campaign list with members            |
 | `/liens`                 | Ecosystem links                           |
+| `/alumni`                | Services of the community for alumni      |
 | `/mentions-legales`      | Legal notice (French only)                |
 | `/confidentialite`       | Privacy policy (French only)              |
