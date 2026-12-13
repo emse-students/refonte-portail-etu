@@ -69,6 +69,7 @@ describe("GET /sitemap.xml", () => {
 			"https://portail-etu.emse.fr/associations",
 			"https://portail-etu.emse.fr/lists",
 			"https://portail-etu.emse.fr/liens",
+			"https://portail-etu.emse.fr/alumni",
 			"https://portail-etu.emse.fr/confidentialite",
 			"https://portail-etu.emse.fr/mentions-legales",
 			"https://portail-etu.emse.fr/associations/bde",
