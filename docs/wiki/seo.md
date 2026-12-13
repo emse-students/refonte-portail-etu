@@ -46,9 +46,9 @@ Every route component renders `<Seo meta={...} />` and nothing else touches
 `og:image`, `og:url` and `link rel=canonical` are resolved by a machine with no
 page context, so a relative path is silently useless to every one of them. They
 are built from `page.url.origin` - never a constant - so the same code is right
-on production, on localhost and in a preview build. Under SSR that means `ORIGIN`
-must be set for the adapter; see
-[architecture](architecture.md#origin-is-not-optional).
+on production, on localhost and in a preview build. Under SSR that origin is
+`https://` + the request `Host` header, so the proxy must forward it; see
+[architecture](architecture.md#the-origin-comes-from-the-host-header).
 
 ### JSON-LD, and the one thing that can bite
 
@@ -90,6 +90,29 @@ crawler treats a broken sitemap as a reason to stop asking. Archived entities ar
 skipped: still reachable by URL, simply not something to put in front of a search
 engine on their own.
 
+It carries no `<lastmod>`, deliberately: the public API exposes no modification date, and an
+invented one (the request time, the build time) is worse than none - Google stops trusting a
+site's `lastmod` once it has caught it lying. It becomes worth adding the day Canari's public
+projection carries an `updatedAt`.
+
+### What a result shows: the title and the description (audit 2026-09-27)
+
+Everything above was in place; what a search result actually PRINTS was not. Two fixes:
+
+- **The home title names the school** - `HOME_TITLE` in `src/lib/site.ts`, `Portail Étudiant ICM -
+  Mines Saint-Étienne`. The brand alone ranks for nothing anyone types. Inner pages keep the short
+  suffix: their own name already says what they are, and a result cuts a title at ~60 characters.
+- **An entity's description is `entityDescription(lead, tagline)`** in `src/lib/seo.ts`: what the
+  page IS (`association_meta_description` / `list_meta_description`, "X, association étudiante de
+  l'École des Mines de Saint-Étienne."), then the entity's own tagline from Canari when it has one.
+  The old template (`Présentation de X à l'EMSE.`) was one sentence on 75 pages, which an engine
+  discards and rewrites; the tagline alone is usually an in-joke ("Boisson technique"). Markup
+  typed into a tagline (`<br>`) is stripped, and the result is cut at a word boundary within 160
+  characters. Measured: 22 of 31 active associations and 17 of 44 lists have a tagline.
+
+`static/robots.txt` also stopped `Allow`ing `/autres-sites` and `/partenariats`, two routes that
+no longer exist (both `404`).
+
 ### A 404 is a claim, and only the API may make it
 
 Both detail loaders used to answer 404 for any upstream failure. In a SPA that
@@ -99,10 +122,12 @@ association that has been there for years.
 
 So the distinction is carried as a TYPE and never read out of a message:
 `CanariApiError.status` is the API's own status code, or `null` when the request
-never got an answer at all. Only `404` may become a 404; everything else is a
+never got an answer a page can use - no answer at all, or a success whose body
+is not JSON or stops arriving, which the client classifies where it reads the
+body (`getJson`). Only `404` may become a 404; everything else is a
 503, which is the status that means "ask again". Both branches log server-side -
 a rendered error page is otherwise the only trace, and it names nothing.
-Covered by `tests/detailLoader.test.ts`.
+Covered by `tests/detailLoader.test.ts` and `tests/canariClient.test.ts`.
 
 ## Verifying a change
 

@@ -26,7 +26,7 @@ on:
 jobs:
   test:
     name: Run Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -74,6 +74,11 @@ jobs:
       - name: Test the release gates
         run: bash .github/scripts/tests/release-preflight.test.sh
 
+      # A VALUE REACHES A SCRIPT THROUGH `env:`, NEVER BY BEING WRITTEN INTO ITS TEXT: an
+      # expression inside a `run:` is substituted before the shell reads it, so it is code.
+      - name: Test that no workflow writes an expression inside a script
+        run: bash .github/scripts/tests/workflow-expressions.test.sh
+
       # Pin the Bun version so CI, the deploy runner and a fresh clone all
       # resolve the same toolchain. Must be >= 1.2 to read the text bun.lock.
       - name: Setup Bun
@@ -85,7 +90,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Generate SvelteKit files
-        run: bunx svelte-kit sync
+        run: bunx --bun svelte-kit sync
 
       - name: Linting
         run: bun run lint
@@ -124,7 +129,7 @@ jobs:
       - name: Build
         run: bun run build
 
-      # A BUILD IS NOT A BOOT. The step above proves `svelte-adapter-bun` produced
+      # A BUILD IS NOT A BOOT. The step above proves `@sveltejs/adapter-bun` produced
       # something; it proves nothing about whether the thing it produced starts. The
       # only place that was ever checked is `deploy.yml`'s "Verify the app actually
       # answers" - which is real, and which runs AFTER Docker has already restarted
@@ -145,8 +150,38 @@ jobs:
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:3399/ || true)
             if [ "$code" = "200" ]; then
               echo "The packaged server answered 200 on attempt ${attempt}."
-              kill "$pid" 2>/dev/null || true
-              exit 0
+              # The origin is https:// + the Host header (the adapter has no runtime ORIGIN), so
+              # canonical, sitemap and JSON-LD must carry the host the proxy forwards.
+              host=portail-etu.emse.fr
+              page=$(curl -s --max-time 5 -H "Host: $host" http://127.0.0.1:3399/)
+              map=$(curl -s --max-time 5 -H "Host: $host" http://127.0.0.1:3399/sitemap.xml)
+              fail=0
+              grep -q "rel=\"canonical\" href=\"https://$host/\"" <<<"$page" || { echo "::error::canonical does not use the Host header"; fail=1; }
+              grep -q "\"@id\":\"https://$host/#website\"" <<<"$page" || { echo "::error::JSON-LD @id does not use the Host header"; fail=1; }
+              grep -q "<loc>https://$host/</loc>" <<<"$map" || { echo "::error::sitemap <loc> does not use the Host header"; fail=1; }
+              # A REAL SIGTERM, as `docker stop` sends it. The adapter drains and emits
+              # `sveltekit:shutdown` but never exits by itself; src/hooks.server.ts does. A server
+              # that outlives its grace period is SIGKILLed (137), so it must exit 0 within seconds.
+              kill -TERM "$pid"
+              for _ in $(seq 1 100); do
+                kill -0 "$pid" 2>/dev/null || break
+                sleep 0.1
+              done
+              if kill -0 "$pid" 2>/dev/null; then
+                echo "::error::The packaged server did not exit within 10 s of SIGTERM."
+                kill -KILL "$pid" 2>/dev/null || true
+                cat /tmp/boot.log || true
+                exit 1
+              fi
+              status=0
+              wait "$pid" || status=$?
+              if [ "$status" != "0" ]; then
+                echo "::error::The packaged server exited with status $status after SIGTERM, not 0."
+                cat /tmp/boot.log || true
+                exit 1
+              fi
+              echo "The packaged server exited 0 on SIGTERM."
+              exit $fail
             fi
             sleep 1
           done
@@ -188,7 +223,7 @@ jobs:
     name: CI passed
     if: always()
     needs: [test, security]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Did everything pass?
         env:

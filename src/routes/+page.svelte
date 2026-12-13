@@ -1,12 +1,12 @@
 <script lang="ts">
-	import FeaturedLinks from "$lib/components/FeaturedLinks.svelte";
-	import AssociationCard from "$lib/components/AssociationCard.svelte";
-	import Button from "$lib/components/Button.svelte";
-	import { reveal } from "$lib/actions/reveal";
-	import { m } from "$lib/paraglide/messages";
+	import FeaturedLinks from "#lib/components/FeaturedLinks.svelte";
+	import AssociationCard from "#lib/components/AssociationCard.svelte";
+	import Button from "#lib/components/Button.svelte";
+	import { reveal } from "#lib/actions/reveal";
+	import { m } from "#lib/paraglide/messages";
 	import { page } from "$app/state";
-	import Seo from "$lib/components/Seo.svelte";
-	import { institutionNode, siteNode } from "$lib/seo";
+	import Seo from "#lib/components/Seo.svelte";
+	import { institutionNode, siteNode } from "#lib/seo";
 
 	let { data } = $props();
 
@@ -59,7 +59,7 @@
 		<div class="flex flex-wrap gap-4 justify-center">
 			<Button href="/associations" variant="primary">{m.home_cta_explore()}</Button>
 			<Button
-				href="https://canari-emse.fr"
+				href="https://canari.emse.fr"
 				variant="ghost"
 				target="_blank"
 				rel="noopener noreferrer"

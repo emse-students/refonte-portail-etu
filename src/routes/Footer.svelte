@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { m } from "$lib/paraglide/messages";
+	import { m } from "#lib/paraglide/messages";
 
 	const currentYear = new Date().getFullYear();
 </script>
@@ -40,13 +40,18 @@
 						class="text-mines-platinum/70 hover:text-white transition-all duration-200 hover:translate-x-1 inline-flex items-center gap-2 w-fit"
 						>{m.nav_links()}</a
 					>
+					<a
+						href="/alumni"
+						class="text-mines-platinum/70 hover:text-white transition-all duration-200 hover:translate-x-1 inline-flex items-center gap-2 w-fit"
+						>{m.nav_alumni()}</a
+					>
 				</div>
 				<div class="flex flex-col gap-4">
 					<span class="text-sm font-semibold uppercase tracking-wider text-white/90 mb-1"
 						>{m.footer_ecosystem_heading()}</span
 					>
 					<a
-						href="https://canari-emse.fr"
+						href="https://canari.emse.fr"
 						target="_blank"
 						rel="noopener noreferrer"
 						class="text-mines-platinum/70 hover:text-white transition-all duration-200 hover:translate-x-1 inline-flex items-center gap-2 w-fit group"
@@ -68,6 +73,21 @@
 							></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg
 						>
 					</a>
+				</div>
+				<div class="flex flex-col gap-4">
+					<span class="text-sm font-semibold uppercase tracking-wider text-white/90 mb-1"
+						>{m.footer_legal_heading()}</span
+					>
+					<a
+						href="/mentions-legales"
+						class="text-mines-platinum/70 hover:text-white transition-all duration-200 hover:translate-x-1 inline-flex items-center gap-2 w-fit"
+						>{m.nav_legal()}</a
+					>
+					<a
+						href="/confidentialite"
+						class="text-mines-platinum/70 hover:text-white transition-all duration-200 hover:translate-x-1 inline-flex items-center gap-2 w-fit"
+						>{m.nav_privacy()}</a
+					>
 				</div>
 			</nav>
 		</div>

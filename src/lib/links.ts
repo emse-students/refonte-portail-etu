@@ -18,7 +18,7 @@ export const featuredLinks: FeaturedLink[] = [
 	{
 		name: "Canari",
 		id: "canari",
-		url: "https://canari-emse.fr",
+		url: "https://canari.emse.fr",
 		icon: "/links/canari.png",
 		accent: "#1b263b",
 	},
@@ -32,14 +32,14 @@ export const featuredLinks: FeaturedLink[] = [
 	{
 		name: "Sky",
 		id: "sky",
-		url: "https://sky.mitv.fr",
+		url: "https://sky.emse.fr",
 		icon: "/links/sky.png",
 		accent: "#778da9",
 	},
 	{
 		name: "Le Cercle",
 		id: "cercle",
-		url: "https://cercle.canari-emse.fr",
+		url: "https://cercle.emse.fr",
 		icon: "/links/cercle.png",
 		accent: "#e09f3e",
 	},

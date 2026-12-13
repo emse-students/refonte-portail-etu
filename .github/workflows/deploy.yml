@@ -61,8 +61,14 @@ jobs:
           # keeps no manual state and a fresh machine deploys identically. `cp -a
           # SRC/.` (not `SRC/*`) so dotfiles - Dockerfile's neighbour
           # `.dockerignore` in particular - actually make the trip.
+          #
+          # THE SOURCE IS `$GITHUB_WORKSPACE`, NEVER A PATH SPELLED OUT HERE. It used to spell out the runner's
+          # work directory, which encoded three things this file has no business knowing: where the
+          # runner is installed, whose home it sits in, and how Actions lays out its work tree. All
+          # three moved the day the runner left a personal account for a dedicated one, and none of
+          # them is a fact about this deploy. Actions already hands the checkout directory over in this variable.
           find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
-          cp -a ~/actions-runner/_work/refonte-portail-etu/refonte-portail-etu/. .
+          cp -a "${GITHUB_WORKSPACE}/." .
 
       # `oven/bun` resolves to the `x64-baseline` build on every amd64 host,
       # unconditionally - the safe default regardless of what the host CPU
@@ -84,6 +90,9 @@ jobs:
         # the avatar proxy when GALLERY_API_KEY is unset.
         env:
           PUBLIC_CANARI_URL: ${{ secrets.PUBLIC_CANARI_URL }}
+          # Not a secret: the Canari space this showcase is the portail of. Canari keeps one live
+          # carte per space and serves none to a showcase that does not name its space.
+          PUBLIC_CANARI_CARTE_SPACE: "ICM:saint-etienne"
           GALLERY_API_URL: ${{ secrets.GALLERY_API_URL }}
           GALLERY_API_KEY: ${{ secrets.GALLERY_API_KEY }}
           PORTAL_URL: ${{ secrets.PORTAL_URL }}
@@ -91,6 +100,7 @@ jobs:
           cd ~/portail-etu
           cat > .env <<EOF
           PUBLIC_CANARI_URL=${PUBLIC_CANARI_URL}
+          PUBLIC_CANARI_CARTE_SPACE=${PUBLIC_CANARI_CARTE_SPACE}
           GALLERY_API_URL=${GALLERY_API_URL}
           GALLERY_API_KEY=${GALLERY_API_KEY}
           PORTAL_URL=${PORTAL_URL}
@@ -134,7 +144,7 @@ jobs:
           # `docker compose ps` is the restart counter pm2's table used to be -
           # not evidence that anything serves, but evidence of how it failed.
           # `--timestamps` replaces pm2's `time: true`, which is what let the
-          # 2026-08-26 diagnosis place 479 avatar-proxy failures in time at all
+          # 2026-08-26 diagnosis place a burst of avatar-proxy failures in time at all
           # instead of reading as one chronic fault. There is no SSH to this box -
           # printing them here is the only way anyone sees them.
           docker compose ps 2>&1 || true

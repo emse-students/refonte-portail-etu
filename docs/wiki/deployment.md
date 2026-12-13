@@ -53,7 +53,7 @@ reaching one means the primary path failed, and the fix belongs there.
 
 **So a merged fix is not a shipped fix**, and that is the deliberate cost.
 
-**A build is not a boot.** `bun run build` proves `svelte-adapter-bun` produced
+**A build is not a boot.** `bun run build` proves `@sveltejs/adapter-bun` produced
 something; it proves nothing about whether the thing it produced starts. Until
 2026-08-31 the only place that was ever checked was the deploy's own
 verification - which is real, and which runs _after_ the container has already
@@ -105,7 +105,7 @@ judgement: a break that stops the tree compiling is caught by `check`, `lint`
 and `build`. An entry is a dependency whose failure would be INVISIBLE to that,
 and every entry must name the test that retires it, because a refusal nobody can
 lift is the queue this whole mechanism exists to avoid. Both candidates measured
-on 2026-08-31 were closed by writing the gate instead: `svelte-adapter-bun` by
+on 2026-08-31 were closed by writing the gate instead: `svelte-adapter-bun` (the adapter then in use, since replaced by `@sveltejs/adapter-bun`) by
 the boot step above, and `@humanspeak/svelte-markdown` by
 `tests/profileBioMarkdown.test.ts`.
 
@@ -130,6 +130,13 @@ pass fails on it (nothing is queued behind that run, and its failure is the
 report saying this tree has gone a day unaudited). The unknown case fails
 CLOSED, and `audit-dependencies.test.sh` asserts that direction against a fake
 `bun`, in the same run that uses the script.
+
+**A value reaches a workflow script through `env:`, never written into its text.** A `${{ }}`
+expression inside a `run:` is substituted before the shell reads the script, so its value is read
+as code; passed through `env:` it is data, and the script reads the variable. A tag name, an
+event name, a login and a token all travel that way.
+`.github/scripts/tests/workflow-expressions.test.sh` reads every workflow in CI and fails on an
+expression found in a script; it first plants two in a sample, so its silence means something.
 
 ## Quality gates catch breakage before it ships
 
@@ -210,25 +217,71 @@ The general rule this leaves: **a repo moved to the Bun runtime must be verified
 on its target host, not only in CI.** CI runs on a different machine, and here
 the difference was one CPU feature flag.
 
+## The runner, and the account it runs as
+
+**One self-hosted runner, registered at the organisation level, installed on the
+deploy host itself.** It is what makes `runs-on: self-hosted` reach the box at
+all: there is no SSH path into this machine from CI, so the runner is not a
+convenience, it is the only way in. `deploy.yml` and the egress probe in
+`scheduled.yml` are the only jobs that use it; everything else runs on
+`ubuntu-latest`.
+
+**It runs as a dedicated, unprivileged runner account.** It ran as a person's
+login for as long as it existed, which coupled every deployment of this portal to
+one human account on a machine we share with other associations: the day that
+account is closed or renamed, the runner stops and the deploy stops with it, for
+a reason nobody would look for. The dedicated account has no password and no
+`sudo`; the one extra privilege it holds is the one the deploy needs.
+
+**No workflow spells out where the runner lives.** `deploy.yml` reads
+`$GITHUB_WORKSPACE` for the built tree and `~` for its deploy directory, so
+moving the runner, renaming the account or a change in how Actions lays out
+its work tree reaches nothing in this repository. The one line that did spell it
+out is what had to be edited to move the account at all, which is the argument
+against ever writing another.
+
+### The deploy job after the runner moved, and what that does and does not mean
+
+After the runner changed account, the scheduled egress probe, the only other
+`self-hosted` job, was dispatched and came back `success`, which proves the
+runner picks up work at all. **The deploy path itself was verified by inspection,
+not by a run**, and the next release is where it is really tested:
+
+- `~` for the runner account is the deployment account's home directory, which
+  carries the tree;
+- the running container may still report the old compose file location as its
+  config file, because it was created before the move and nothing has recreated
+  it since;
+- **the project name is `portail-etu` on both sides**, so the next deploy
+  adopts that project rather than standing a second one beside it. That used
+  to be true because both directories happened to share a basename; it is now
+  written in the compose file.
+
+The stack holds **no named volume and no bind mount**, so nothing persistent
+rides on any of this - a failed deploy costs the portal its uptime, never its
+data.
+
 ## Environment and secrets
 
-Runtime configuration is read via `$env/dynamic/*` (see `.env.example`):
+Runtime configuration is read via `src/env.ts` and `$app/env/private` / `$app/env/public` (see `.env.example`):
 
-| Variable            | Scope       | Purpose                                    |
-| ------------------- | ----------- | ------------------------------------------ |
-| `PUBLIC_CANARI_URL` | public      | Canari base URL (browser + server).        |
-| `GALLERY_API_URL`   | server-only | MiGallery base URL for the avatar proxy.   |
-| `GALLERY_API_KEY`   | server-only | MiGallery API key (never sent to browser). |
-| `PORTAL_URL`        | server-only | `Origin` header for MiGallery, if needed.  |
+| Variable                    | Scope       | Purpose                                                                                                                 |
+| --------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `PUBLIC_CANARI_URL`         | public      | Canari base URL (browser + server).                                                                                     |
+| `PUBLIC_CANARI_CARTE_SPACE` | public      | The Canari space whose carte is shown, `<formation>:<campus>`; written by `deploy.yml` (not a secret). Unset: no carte. |
+| `GALLERY_API_URL`           | server-only | MiGallery base URL for the avatar proxy.                                                                                |
+| `GALLERY_API_KEY`           | server-only | MiGallery API key (never sent to browser).                                                                              |
+| `PORTAL_URL`                | server-only | `Origin` header for MiGallery, if needed.                                                                               |
 
 Today these live in a `.env` on the deploy server, rewritten by the deploy step
 on every release and loaded into the container at start via `env_file:` in
 `docker-compose.yml` - the image itself is built and could be pushed anywhere
 without ever containing a secret.
 
-`ORIGIN` and `BODY_SIZE_LIMIT` are not secrets and don't come from GitHub
-Secrets; they're set directly in `docker-compose.yml`'s `environment:` block
-(formerly `ecosystem.config.cjs`'s `env`).
+`BODY_SIZE_LIMIT` is not a secret and does not come from GitHub Secrets; it is set
+directly in `docker-compose.yml`'s `environment:` block. There is no `ORIGIN`: the
+origin is derived from the request `Host` header, which the reverse proxy MUST forward
+(see [architecture](architecture.md#the-origin-comes-from-the-host-header)).
 
 ## Planned: fully secret-driven CD (see backlog)
 
