@@ -2,9 +2,10 @@
 # builds across CI, deploy and this image. Bun was held at 1.3.8 for months because
 # 1.3.9+ crashed on the production host - a KVM guest whose CPU lacked AVX, which
 # some Bun codegen path silently required. That was a hardware property, not a Bun
-# bug: once the host's CPU model was changed to one with AVX/AVX2, 1.4.5 was
-# re-verified to boot the actual production build cleanly (1.4.5 is the version the rest of the
-# estate runs on the same host class). See docs/wiki/deployment.md.
+# bug: once the host's CPU model was changed to one with AVX/AVX2, 1.4.2 was
+# re-verified to boot the actual production build cleanly. 1.4.5 (2026-12-17) was not re-booted on
+# that host: it advertises avx and avx2, and Bun 1.4.5 already serves other services there. See
+# docs/wiki/deployment.md.
 FROM oven/bun:1.4.5 AS build
 WORKDIR /app
 
