@@ -297,7 +297,7 @@ The pin moved from 1.4.2 to 1.4.5 (`.bun-version`, `package.json`, the Dockerfil
 rest of the estate already runs. **It was not re-booted on the production host**: that host's CPU
 advertises `avx` and `avx2` (read-only check, 2026-12-17), and Bun 1.4.5 (the Alpine/musl builds)
 already serves other production services there; this portal's own image on 1.4.5-slim (glibc) was
-scanned in CI and booted there on a page that renders without its upstream, not on the host. The
+scanned and booted in CI on a page that renders without its upstream (not on the host). The
 runtime stage now runs `apt-get upgrade`: the weekly image
 scan (`scheduled.yml`, job `image-scan`) found HIGH and CRITICAL distribution packages with a published
 fix in the base image. The scan builds this Dockerfile, so it reads what the upgrade leaves.
