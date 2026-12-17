@@ -290,3 +290,14 @@ is a fully reproducible deploy where every secret is injected from GitHub
 Actions secrets, so a clone can be brought up on a new machine with no manual
 server edits. This will be done together with a key rotation. Until then, keep
 `GALLERY_API_KEY` (and the others above) in the server `.env`.
+
+### 2026-12-17: bun 1.4.5 and the runtime image's security upgrade
+
+The pin moved from 1.4.2 to 1.4.5 (`.bun-version`, `package.json`, the Dockerfile), the version the
+rest of the estate already runs. **It was not re-booted on the production host**: that host's CPU
+advertises `avx` and `avx2` (read-only check, 2026-12-17), and Bun 1.4.5 (the Alpine/musl builds)
+already serves other production services there; this portal's own image on 1.4.5-slim (glibc) was
+scanned and booted in CI on a page that renders without its upstream (not on the host). The
+runtime stage now runs `apt-get upgrade`: the weekly image
+scan (`scheduled.yml`, job `image-scan`) found HIGH and CRITICAL distribution packages with a published
+fix in the base image. The scan builds this Dockerfile, so it reads what the upgrade leaves.

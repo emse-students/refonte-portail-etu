@@ -143,6 +143,22 @@ jobs:
       - name: Build the image
         run: docker build --tag image-scan:ci .
 
+      # A build proves the image exists, only a boot proves it runs. A page that renders without the
+      # upstream (the legal notice) is asked for, so the answer proves the server, not the network.
+      - name: Boot it and ask for a page
+        run: |
+          set -euo pipefail
+          docker run -d --name image-scan-boot -p 127.0.0.1:3000:3000 image-scan:ci
+          code=000
+          for i in $(seq 1 40); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/mentions-legales || true)
+            if [ "$code" = "200" ]; then echo "healthy"; exit 0; fi
+            sleep 2
+          done
+          echo "the page answered HTTP $code"
+          docker logs image-scan-boot
+          exit 1
+
       # Exit 1 on a finding, which is the point. A database or registry outage is also a failure
       # here: nothing is behind this run, so an unscanned image is simply reported.
       - name: Scan it
