@@ -15,87 +15,105 @@
  *
  * Usage: bun .github/scripts/tests/app-token-permissions.test.mjs
  */
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
-const ROOT = join(import.meta.dirname, '..', '..', '..');
-const WORKFLOWS = join(ROOT, '.github', 'workflows');
+const ROOT = join(import.meta.dirname, "..", "..", "..");
+const WORKFLOWS = join(ROOT, ".github", "workflows");
 const MINT = /^(\s*)(?:-\s+)?uses:\s+actions\/create-github-app-token@/;
 
 /** Workflow files whose mint is narrowed by the owner's own pull request, not by this one. */
-const PENDING_OWNER = new Set(['arm-auto-merge.yml']);
+const PENDING_OWNER = new Set(["arm-auto-merge.yml"]);
 
 /** Never granted to a mint here: it would let a job rewrite workflow files. */
-const FORBIDDEN_UNLESS_PROVEN = ['permission-workflows'];
+const FORBIDDEN_UNLESS_PROVEN = ["permission-workflows"];
 
 /**
  * Every mint of a workflow text: its line and the `permission-*` inputs of its `with:` block.
  * The block ends at the first line indented no deeper than the `uses:` key.
  */
 export function mintsOf(text) {
-  const lines = text.split(/\r?\n/);
-  const mints = [];
-  lines.forEach((line, index) => {
-    const match = MINT.exec(line);
-    if (!match) return;
-    const indent = match[1].length;
-    const permissions = [];
-    for (let next = index + 1; next < lines.length; next += 1) {
-      const current = lines[next];
-      if (current.trim() === '') continue;
-      const depth = /^\s*/.exec(current)[0].length;
-      if (depth < indent || (depth === indent && /^\s*-\s/.test(current))) break;
-      const input = /^\s*(permission-[a-z-]+):\s*(\S+)/.exec(current);
-      if (input) permissions.push({ name: input[1], level: input[2] });
-    }
-    mints.push({ line: index + 1, permissions });
-  });
-  return mints;
+	const lines = text.split(/\r?\n/);
+	const mints = [];
+	lines.forEach((line, index) => {
+		const match = MINT.exec(line);
+		if (!match) return;
+		const indent = match[1].length;
+		const permissions = [];
+		for (let next = index + 1; next < lines.length; next += 1) {
+			const current = lines[next];
+			if (current.trim() === "") continue;
+			const depth = /^\s*/.exec(current)[0].length;
+			if (depth < indent || (depth === indent && /^\s*-\s/.test(current))) break;
+			const input = /^\s*(permission-[a-z-]+):\s*(\S+)/.exec(current);
+			if (input) permissions.push({ name: input[1], level: input[2] });
+		}
+		mints.push({ line: index + 1, permissions });
+	});
+	return mints;
 }
 
 let failures = 0;
 function check(ok, message) {
-  console.log(`${ok ? 'ok  ' : 'FAIL'} ${message}`);
-  if (!ok) failures += 1;
+	console.log(`${ok ? "ok  " : "FAIL"} ${message}`);
+	if (!ok) failures += 1;
 }
 
 // The extractor on text with known answers, so a broken regex cannot pass the real files.
-const bare = ['      - uses: actions/create-github-app-token@v3', '        with:', '          client-id: x'].join('\n');
+const bare = [
+	"      - uses: actions/create-github-app-token@v3",
+	"        with:",
+	"          client-id: x",
+].join("\n");
 const narrowed = [
-  '      - name: Mint',
-  '        uses: actions/create-github-app-token@v3',
-  '        with:',
-  '          client-id: x',
-  '          permission-contents: write',
-  '          # permission-issues: write',
-  '      - uses: actions/checkout@v7',
-  '        with:',
-  '          permission-fake: read',
-].join('\n');
-check(mintsOf(bare)[0].permissions.length === 0, 'extractor: a bare mint has no permission input');
+	"      - name: Mint",
+	"        uses: actions/create-github-app-token@v3",
+	"        with:",
+	"          client-id: x",
+	"          permission-contents: write",
+	"          # permission-issues: write",
+	"      - uses: actions/checkout@v7",
+	"        with:",
+	"          permission-fake: read",
+].join("\n");
+check(mintsOf(bare)[0].permissions.length === 0, "extractor: a bare mint has no permission input");
 check(
-  JSON.stringify(mintsOf(narrowed)[0].permissions) === '[{"name":"permission-contents","level":"write"}]',
-  'extractor: reads the mint\'s own inputs, not a comment or a later step',
+	JSON.stringify(mintsOf(narrowed)[0].permissions) ===
+		'[{"name":"permission-contents","level":"write"}]',
+	"extractor: reads the mint's own inputs, not a comment or a later step"
 );
 
-for (const file of readdirSync(WORKFLOWS).filter((name) => /\.ya?ml$/.test(name)).sort()) {
-  const mints = mintsOf(readFileSync(join(WORKFLOWS, file), 'utf8'));
-  for (const mint of mints) {
-    const where = `${file}:${mint.line}`;
-    const names = mint.permissions.map((p) => `${p.name}: ${p.level}`).join(', ');
-    if (PENDING_OWNER.has(file)) {
-      check(mint.permissions.length === 0, `${where} is the owner-only mint still to narrow (${names || 'no input yet'}); delete ${file} from PENDING_OWNER once it is`);
-      continue;
-    }
-    check(mint.permissions.length > 0, `${where} requests explicit permission-* inputs (${names || 'none'})`);
-    for (const permission of mint.permissions.filter((p) => FORBIDDEN_UNLESS_PROVEN.includes(p.name))) {
-      check(false, `${where} asks for ${permission.name}: prove it first (docs/wiki/deployment.md) and lift the guard`);
-    }
-  }
+for (const file of readdirSync(WORKFLOWS)
+	.filter((name) => /\.ya?ml$/.test(name))
+	.sort()) {
+	const mints = mintsOf(readFileSync(join(WORKFLOWS, file), "utf8"));
+	for (const mint of mints) {
+		const where = `${file}:${mint.line}`;
+		const names = mint.permissions.map((p) => `${p.name}: ${p.level}`).join(", ");
+		if (PENDING_OWNER.has(file)) {
+			check(
+				mint.permissions.length === 0,
+				`${where} is the owner-only mint still to narrow (${names || "no input yet"}); delete ${file} from PENDING_OWNER once it is`
+			);
+			continue;
+		}
+		check(
+			mint.permissions.length > 0,
+			`${where} requests explicit permission-* inputs (${names || "none"})`
+		);
+		for (const permission of mint.permissions.filter((p) =>
+			FORBIDDEN_UNLESS_PROVEN.includes(p.name)
+		)) {
+			check(
+				false,
+				`${where} asks for ${permission.name}: prove it first (docs/wiki/deployment.md) and lift the guard`
+			);
+		}
+	}
 }
 
 if (failures > 0) {
-  console.error(`${failures} failure(s)`);
-  process.exit(1);
+	console.error(`${failures} failure(s)`);
+	process.exit(1);
 }
-console.log('all passed');
+console.log("all passed");
