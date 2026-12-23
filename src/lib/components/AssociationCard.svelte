@@ -34,9 +34,9 @@
 	<AssociationLogo {association} size={72} />
 	<div class="min-w-0 flex-1">
 		{#if isList && association.parentName}
-			<span class="block text-xs font-bold uppercase tracking-wider text-mines-gold mb-1"
-				>{association.parentName}</span
-			>
+			<span class="block text-xs font-bold uppercase tracking-wider text-mines-gold mb-1">
+				{association.parentName}
+			</span>
 		{/if}
 		<h3
 			class="m-0 mb-1 text-lg font-semibold text-mines-navy dark:text-mines-platinum line-clamp-2 leading-tight transition-colors group-hover:text-mines-navy/80 dark:group-hover:text-white"
@@ -50,8 +50,9 @@
 				{#if secondName}
 					<span
 						class="min-w-0 text-sm font-semibold text-mines-navy/60 dark:text-mines-platinum/60 line-clamp-1"
-						>{secondName}</span
 					>
+						{secondName}
+					</span>
 				{/if}
 			</div>
 		{/if}
@@ -60,16 +61,16 @@
 		>
 			{#if isList}
 				{#if association.promo}
-					<span class="font-semibold text-mines-gold"
-						>{m.campaigns_year({ year: association.promo })}</span
-					>
+					<span class="font-semibold text-mines-gold">
+						{m.campaigns_year({ year: association.promo })}
+					</span>
 				{/if}
 			{:else if association.memberCount > 0}
-				<span
-					>{association.memberCount > 1
+				<span>
+					{association.memberCount > 1
 						? m.member_count_other({ count: association.memberCount })
-						: m.member_count_one({ count: association.memberCount })}</span
-				>
+						: m.member_count_one({ count: association.memberCount })}
+				</span>
 			{/if}
 			{#if association.archived}
 				<span class="px-2 py-0.5 rounded-full bg-white/10 text-xs">{m.badge_archived()}</span>

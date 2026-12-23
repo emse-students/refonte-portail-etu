@@ -64,9 +64,9 @@
 	<h2>Pourquoi, et sur quelle base légale</h2>
 	<p>
 		La finalité est de présenter publiquement les équipes des associations étudiantes de l'école et
-		de permettre de les identifier et de les contacter. La base légale est l'<strong
-			>intérêt légitime</strong
-		>
+		de permettre de les identifier et de les contacter. La base légale est l'<strong>
+			intérêt légitime
+		</strong>
 		des associations à présenter leurs équipes (art. 6.1.f du RGPD). Chaque personne concernée dispose
 		d'un <strong>droit d'opposition</strong> (art. 21 du RGPD), honoré sur simple demande : voir ci-dessous.
 	</p>

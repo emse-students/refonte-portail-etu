@@ -36,8 +36,8 @@
 			onerror={() => (failed = true)}
 		/>
 	{:else}
-		<span class="font-bold text-white leading-none select-none" style="font-size:{size * 0.36}px"
-			>{initials(association.name)}</span
-		>
+		<span class="font-bold text-white leading-none select-none" style="font-size:{size * 0.36}px">
+			{initials(association.name)}
+		</span>
 	{/if}
 </div>

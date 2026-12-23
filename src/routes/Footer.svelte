@@ -22,34 +22,38 @@
 
 			<nav class="flex flex-wrap gap-16" aria-label={m.footer_nav_aria()}>
 				<div class="flex flex-col gap-4">
-					<span class="text-sm font-semibold uppercase tracking-wider text-white/90 mb-1"
-						>{m.footer_nav_heading()}</span
-					>
+					<span class="text-sm font-semibold uppercase tracking-wider text-white/90 mb-1">
+						{m.footer_nav_heading()}
+					</span>
 					<a
 						href="/associations"
 						class="text-mines-platinum/70 hover:text-white transition-all duration-200 hover:translate-x-1 inline-flex items-center gap-2 w-fit"
-						>{m.nav_associations()}</a
 					>
+						{m.nav_associations()}
+					</a>
 					<a
 						href="/lists"
 						class="text-mines-platinum/70 hover:text-white transition-all duration-200 hover:translate-x-1 inline-flex items-center gap-2 w-fit"
-						>{m.nav_lists()}</a
 					>
+						{m.nav_lists()}
+					</a>
 					<a
 						href="/liens"
 						class="text-mines-platinum/70 hover:text-white transition-all duration-200 hover:translate-x-1 inline-flex items-center gap-2 w-fit"
-						>{m.nav_links()}</a
 					>
+						{m.nav_links()}
+					</a>
 					<a
 						href="/alumni"
 						class="text-mines-platinum/70 hover:text-white transition-all duration-200 hover:translate-x-1 inline-flex items-center gap-2 w-fit"
-						>{m.nav_alumni()}</a
 					>
+						{m.nav_alumni()}
+					</a>
 				</div>
 				<div class="flex flex-col gap-4">
-					<span class="text-sm font-semibold uppercase tracking-wider text-white/90 mb-1"
-						>{m.footer_ecosystem_heading()}</span
-					>
+					<span class="text-sm font-semibold uppercase tracking-wider text-white/90 mb-1">
+						{m.footer_ecosystem_heading()}
+					</span>
 					<a
 						href="https://canari.emse.fr"
 						target="_blank"
@@ -68,26 +72,29 @@
 							stroke-linecap="round"
 							stroke-linejoin="round"
 							class="opacity-60 group-hover:opacity-100 transition-opacity"
-							><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline
-								points="15 3 21 3 21 9"
-							></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg
 						>
+							<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline
+								points="15 3 21 3 21 9"
+							></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+						</svg>
 					</a>
 				</div>
 				<div class="flex flex-col gap-4">
-					<span class="text-sm font-semibold uppercase tracking-wider text-white/90 mb-1"
-						>{m.footer_legal_heading()}</span
-					>
+					<span class="text-sm font-semibold uppercase tracking-wider text-white/90 mb-1">
+						{m.footer_legal_heading()}
+					</span>
 					<a
 						href="/mentions-legales"
 						class="text-mines-platinum/70 hover:text-white transition-all duration-200 hover:translate-x-1 inline-flex items-center gap-2 w-fit"
-						>{m.nav_legal()}</a
 					>
+						{m.nav_legal()}
+					</a>
 					<a
 						href="/confidentialite"
 						class="text-mines-platinum/70 hover:text-white transition-all duration-200 hover:translate-x-1 inline-flex items-center gap-2 w-fit"
-						>{m.nav_privacy()}</a
 					>
+						{m.nav_privacy()}
+					</a>
 				</div>
 			</nav>
 		</div>
