@@ -51,8 +51,10 @@
 
 			<span
 				class="ml-auto text-(--accent) text-xl transition-transform duration-200 group-hover:translate-x-1"
-				aria-hidden="true">&rarr;</span
+				aria-hidden="true"
 			>
+				&rarr;
+			</span>
 		</a>
 	{/each}
 </div>

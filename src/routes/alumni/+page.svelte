@@ -82,9 +82,9 @@
 					</div>
 					<p class="m-0 text-sm text-mines-navy/70 dark:text-mines-platinum/70 leading-snug flex-1">
 						{#if service.id === "migallery"}
-							{photosParts[0]}<a href="mailto:{ALUMNI_PHOTOS_EMAIL}" class="underline"
-								>{ALUMNI_PHOTOS_EMAIL}</a
-							>{photosParts[1]}
+							{photosParts[0]}<a href="mailto:{ALUMNI_PHOTOS_EMAIL}" class="underline">
+								{ALUMNI_PHOTOS_EMAIL}
+							</a>{photosParts[1]}
 						{:else}
 							{text.desc()}
 						{/if}
@@ -102,10 +102,11 @@
 						href={service.url}
 						target={service.external ? "_blank" : undefined}
 						rel={service.external ? "noopener noreferrer" : undefined}
-						>{text.cta()}{#if service.external}<span class="sr-only">
-								{m.alumni_new_tab()}</span
-							>{/if}</a
 					>
+						{text.cta()}{#if service.external}<span class="sr-only">
+								{m.alumni_new_tab()}
+							</span>{/if}
+					</a>
 				</article>
 			{/each}
 		</div>
@@ -129,8 +130,9 @@
 						target="_blank"
 						rel="noopener noreferrer"
 						class="underline"
-						>{m.alumni_wiki_label()}<span class="sr-only"> {m.alumni_new_tab()}</span></a
-					>{wikiParts[1]}
+					>
+						{m.alumni_wiki_label()}<span class="sr-only"> {m.alumni_new_tab()}</span>
+					</a>{wikiParts[1]}
 				</li>
 			</ul>
 		</section>
@@ -150,9 +152,9 @@
 				{/each}
 			</ol>
 			<p class="mt-4 mb-0 text-sm text-mines-navy/70 dark:text-mines-platinum/70">
-				{contactParts[0]}<a href="mailto:{ALUMNI_CONTACT_EMAIL}" class="underline"
-					>{ALUMNI_CONTACT_EMAIL}</a
-				>{contactParts[1]}
+				{contactParts[0]}<a href="mailto:{ALUMNI_CONTACT_EMAIL}" class="underline">
+					{ALUMNI_CONTACT_EMAIL}
+				</a>{contactParts[1]}
 			</p>
 		</section>
 	</div>

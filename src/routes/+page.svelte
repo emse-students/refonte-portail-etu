@@ -44,9 +44,9 @@
 			class="text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-mines-navy dark:text-mines-platinum mb-5 font-extrabold"
 		>
 			{m.home_title_lead()}
-			<span class="bg-linear-to-br from-mines-gold to-yellow-500 bg-clip-text text-transparent"
-				>{m.home_title_highlight()}</span
-			><br />
+			<span class="bg-linear-to-br from-mines-gold to-yellow-500 bg-clip-text text-transparent">
+				{m.home_title_highlight()}
+			</span><br />
 			{m.home_title_tail()}
 		</h1>
 
@@ -76,10 +76,11 @@
 					stroke-linecap="round"
 					stroke-linejoin="round"
 					class="ml-2 opacity-70"
-					><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline
-						points="15 3 21 3 21 9"
-					></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg
 				>
+					<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline
+						points="15 3 21 3 21 9"
+					></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+				</svg>
 			</Button>
 		</div>
 	</div>
@@ -160,8 +161,10 @@
 					stroke="currentColor"
 					stroke-width="2"
 					stroke-linecap="round"
-					stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg
+					stroke-linejoin="round"
 				>
+					<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+				</svg>
 			</a>
 		</div>
 

@@ -57,8 +57,10 @@
 			stroke="currentColor"
 			stroke-width="2.5"
 			stroke-linecap="round"
-			stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg
+			stroke-linejoin="round"
 		>
+			<path d="m15 18-6-6 6-6" />
+		</svg>
 		{backLabel}
 	</a>
 
@@ -71,8 +73,9 @@
 			{#if entity.type === "list" && entity.parentName}
 				<span
 					class="block text-sm font-bold uppercase tracking-widest text-mines-gold dark:text-mines-gold mb-2"
-					>{entity.parentName}</span
 				>
+					{entity.parentName}
+				</span>
 			{/if}
 			<h1
 				class="m-0 mb-3 text-3xl md:text-4xl font-heading text-mines-navy dark:text-mines-platinum"
@@ -96,8 +99,9 @@
 					{#if secondName}
 						<span
 							class="min-w-0 text-xl md:text-2xl font-heading font-semibold text-mines-navy/60 dark:text-mines-platinum/60 [overflow-wrap:anywhere]"
-							>{secondName}</span
 						>
+							{secondName}
+						</span>
 					{/if}
 				</div>
 			{/if}
@@ -105,33 +109,39 @@
 				{#if entity.type === "list" && entity.promo}
 					<span
 						class="px-3 py-1 rounded-full text-xs font-semibold bg-mines-gold text-mines-navy-dark dark:bg-mines-gold dark:text-mines-navy-dark"
-						>{m.campaigns_year({ year: entity.promo })}</span
 					>
+						{m.campaigns_year({ year: entity.promo })}
+					</span>
 				{/if}
 				{#if entity.isBDE}
 					<span
 						class="px-3 py-1 rounded-full text-xs font-semibold bg-black/10 dark:bg-white/10 text-mines-navy dark:text-mines-platinum"
-						>{m.badge_bde()}</span
 					>
+						{m.badge_bde()}
+					</span>
 				{/if}
 				{#if entity.archived}
 					<span
 						class="px-3 py-1 rounded-full text-xs font-medium bg-black/5 dark:bg-white/5 text-mines-navy/60 dark:text-mines-platinum/60"
-						>{m.badge_archived()}</span
 					>
+						{m.badge_archived()}
+					</span>
 				{/if}
 				<span
 					class="px-3 py-1 rounded-full text-xs font-medium bg-black/5 dark:bg-white/5 text-mines-navy/60 dark:text-mines-platinum/60"
-					>{entity.members.length > 1
-						? m.member_count_other({ count: entity.members.length })
-						: m.member_count_one({ count: entity.members.length })}</span
 				>
+					{entity.members.length > 1
+						? m.member_count_other({ count: entity.members.length })
+						: m.member_count_one({ count: entity.members.length })}
+				</span>
 			</div>
 			{#if entity.contactEmail}
 				<a
 					class="inline-block text-mines-gold dark:text-mines-gold hover:text-white hover:underline transition-colors mt-2"
-					href="mailto:{entity.contactEmail}">{entity.contactEmail}</a
+					href="mailto:{entity.contactEmail}"
 				>
+					{entity.contactEmail}
+				</a>
 			{/if}
 		</div>
 	</GlassCard>
