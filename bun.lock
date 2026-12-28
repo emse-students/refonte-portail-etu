@@ -5,7 +5,7 @@
     "": {
       "name": "portailetu",
       "devDependencies": {
-        "@fontsource-variable/fredoka": "^5.3.1",
+        "@fontsource-variable/fredoka": "^6.0.0",
         "@fontsource-variable/inter": "^5.3.2",
         "@fontsource-variable/nunito": "^5.3.1",
         "@fontsource/fira-mono": "^5.3.1",
@@ -92,7 +92,7 @@
 
     "@exodus/bytes": ["@exodus/bytes@1.16.0", "", { "peerDependencies": { "@noble/hashes": "^1.8.0 || ^2.0.0" }, "optionalPeers": ["@noble/hashes"] }, "sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA=="],
 
-    "@fontsource-variable/fredoka": ["@fontsource-variable/fredoka@5.3.1", "", {}, "sha512-3LRAz0YVjTw/B4oa9T3J0uN/cuEbrGYXEeWHRvAkqLuhYwgAnLRJA7aeTBC0K2VezY+wXSfYRbhgVLVvJtbr9w=="],
+    "@fontsource-variable/fredoka": ["@fontsource-variable/fredoka@6.0.0", "", {}, "sha512-QZaWCyfSs/bl+kb+txg5sSknBKN5kvmN/HOI4qBuzEBt+dLiaZa8pcNzpk6UB1KMCADozGAEHWBFidGniuFmIA=="],
 
     "@fontsource-variable/inter": ["@fontsource-variable/inter@5.3.2", "", {}, "sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A=="],
 
