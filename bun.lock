@@ -8,7 +8,7 @@
         "@fontsource-variable/fredoka": "^5.3.1",
         "@fontsource-variable/inter": "^5.3.2",
         "@fontsource-variable/nunito": "^5.3.1",
-        "@fontsource/fira-mono": "^5.3.1",
+        "@fontsource/fira-mono": "^6.0.0",
         "@fontsource/glass-antiqua": "^5.3.1",
         "@humanspeak/svelte-markdown": "^2.5.0",
         "@inlang/paraglide-js": "^3.5.1",
@@ -98,7 +98,7 @@
 
     "@fontsource-variable/nunito": ["@fontsource-variable/nunito@5.3.1", "", {}, "sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ=="],
 
-    "@fontsource/fira-mono": ["@fontsource/fira-mono@5.3.1", "", {}, "sha512-RQ+cZ3Os9Qh7TQGZJbB8DWik5KaBOdD06IwY6W3SDcdfKL0gT0akCZ7Ly81xrq4O0Hl3Y9HMUXx+h4DwEAABEg=="],
+    "@fontsource/fira-mono": ["@fontsource/fira-mono@6.0.0", "", {}, "sha512-7LUjN4PAdBYfbcf0Z9TgQ9yj5xZsXPv+a12PfQUGDWWOF4dRoy4fk2yhMWoQ5X1ZHIehAh5sO4u4nxC1sY7Ugw=="],
 
     "@fontsource/glass-antiqua": ["@fontsource/glass-antiqua@5.3.1", "", {}, "sha512-4CbT+rZIy4nNiE++r3V0dNlB/8dVQVTQ/jKiVzhVuPdZbWi4CpZpp0oFEbg0SATxC9gPlKerUCniziDEVrMVww=="],
 
